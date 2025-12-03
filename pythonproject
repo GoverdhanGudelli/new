@@ -1,0 +1,88 @@
+#Code to perform a Tic-Tac-Toe game
+board=[' ',' ',' ',' ',' ',' ',' ',' ',' ']  #making a board
+condition=True
+#for marking X in board
+def o_marking(n1):
+    global board
+    if n1>9 or n1<1:
+        print('Invalid value. Choose once again:')
+        n=int(input('Enter New Position : '))
+        return o_marking(n)
+    elif board[n1-1]=='O':
+        print('You already taken this position')
+        n1=int(input(name1+' enter New position : '))
+        return o_marking(n1)
+    elif board[n1-1]=='X':
+        print(name2+' already taken this position')
+        n1=int(input(name1+' Enter New position : '))
+        return o_marking(n1)
+    else:
+        board[n1-1]='O'
+        print(' '+'|'.join(board[:3]),'\n','|'.join(board[3:6]),'\n','|'.join(board[6:]))
+
+#for marking X in board
+def x_marking(n2):
+    global board
+    if n2>9 or n2<1:
+        print('Invalid value. Choose once again:')
+        n=int(input('Enter New Position : '))
+        return x_marking(n)
+    elif board[n2-1]=='O':
+        print(name1+' already taken this position')
+        n2=int(input(name2+' enter New position : '))
+        return x_marking(n2)
+    elif board[n2-1]=='X':
+        print('You already taken this position')
+        n2=int(input(name2+' enter New position : '))
+        return x_marking(n2)
+    else:
+        board[n2-1]='X'
+        print(' '+'|'.join(board[:3]),'\n','|'.join(board[3:6]),'\n','|'.join(board[6:]))
+
+
+def winner():
+    global board
+    global condition
+    if board[0]==board[1]==board[2]=='O' or board[3]==board[4]==board[5]=='O' or board[6]==board[7]==board[8]=='O':
+        print(name1,'Won the Match')
+        condition=False
+    elif board[0]==board[3]==board[6]=='O' or board[1]==board[4]==board[7]=='O' or board[2]==board[5]==board[8]=='O':
+        print(name1,'Won the Match')
+        condition=False
+    elif board[0]==board[4]==board[8]=='O' or board[2]==board[4]==board[6]=='O':
+        print(name1,'Won the Match')
+        condition=False
+
+    if board[0]==board[1]==board[2]=='X' or board[3]==board[4]==board[5]=='X' or board[6]==board[7]==board[8]=='X':
+        print(name2,'Won the Match')
+        condition=False
+    elif board[0]==board[3]==board[6]=='X' or board[1]==board[4]==board[7]=='X' or board[2]==board[5]==board[8]=='X':
+        print(name2,'Won the Match')
+        condition=False
+    elif board[0]==board[4]==board[8]=='X' or board[2]==board[4]==board[6]=='X':
+        print(name2,'Won the Match')
+        condition=False
+        
+    #Draw condition
+    if ' ' not in board and condition:
+        print('Match is Draw')
+        condition=False
+
+#giving names
+name1=input('Name of the player-1 : ')
+name2=input('Name of the player-2 : ')
+print(' '+'|'.join(['1','2','3']),'\n','|'.join(['4','5','6']),'\n','|'.join(['7','8','9']))
+
+#Main Game Loop
+while condition:
+    n1=int(input('Enter position to mark O : '))  #taking input 1
+    o_marking(n1)
+    winner()
+    if condition==False:   #termination condition
+        break
+
+    n2=int(input('Enter position to mark X : '))   #taking input 2
+    x_marking(n2)
+    winner()
+    if condition==False:   #termination condition
+        break
